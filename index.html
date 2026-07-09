@@ -14,6 +14,7 @@
     </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -51,22 +52,25 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="bg-surface-light dark:bg-surface-dark text-slate-800 dark:text-slate-200 font-sans antialiased overflow-x-hidden transition-colors duration-500">
 
+    <!-- Animated Background Blobs -->
     <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
-        <div class="absolute top-0 left-1/4 w-96 h-96 bg-brand/20 rounded-full mix-blend-multiply filter blur-3xl opacity-30 dark:opacity-20 animate-blob"></div>
-        <div class="absolute top-0 right-1/4 w-96 h-96 bg-blue-500/20 rounded-full mix-blend-multiply filter blur-3xl opacity-30 dark:opacity-20 animate-blob animation-delay-2000"></div>
-        <div class="absolute -bottom-8 left-1/3 w-96 h-96 bg-purple-500/20 rounded-full mix-blend-multiply filter blur-3xl opacity-30 dark:opacity-20 animate-blob animation-delay-4000"></div>
+        <div class="absolute top-0 left-1/4 w-72 md:w-96 h-72 md:h-96 bg-brand/20 rounded-full mix-blend-multiply filter blur-3xl opacity-30 dark:opacity-20 animate-blob"></div>
+        <div class="absolute top-0 right-1/4 w-72 md:w-96 h-72 md:h-96 bg-blue-500/20 rounded-full mix-blend-multiply filter blur-3xl opacity-30 dark:opacity-20 animate-blob animation-delay-2000"></div>
+        <div class="absolute -bottom-8 left-1/3 w-72 md:w-96 h-72 md:h-96 bg-purple-500/20 rounded-full mix-blend-multiply filter blur-3xl opacity-30 dark:opacity-20 animate-blob animation-delay-4000"></div>
     </div>
 
+    <!-- Navigation -->
     <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-5 px-6 lg:px-24 border-b border-transparent">
         <div class="flex justify-between items-center max-w-7xl mx-auto">
             <a href="#" class="text-2xl font-heading font-bold text-slate-900 dark:text-white tracking-wider group">
                 JESSIE<span class="text-brand transition-colors duration-300 group-hover:text-brand-light">.DEV</span>
             </a>
             
+            <!-- Desktop Nav -->
             <div class="hidden md:flex items-center space-x-8 text-sm font-medium">
                 <a href="#about" class="nav-link">About</a>
                 <a href="#skills" class="nav-link">Skills</a>
@@ -78,37 +82,75 @@
                     <i id="theme-icon" class="fa-solid fa-moon w-5 h-5 flex items-center justify-center"></i>
                 </button>
             </div>
+
+            <!-- Mobile Menu Button -->
+            <div class="flex md:hidden items-center gap-3">
+                <button id="theme-toggle-mobile" class="p-2 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition-all duration-300 focus:outline-none">
+                    <i id="theme-icon-mobile" class="fa-solid fa-moon w-5 h-5 flex items-center justify-center"></i>
+                </button>
+                <button id="menu-toggle" class="p-2 rounded-lg focus:outline-none text-slate-700 dark:text-slate-300" aria-label="Toggle menu">
+                    <i id="menu-icon" class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="md:hidden hidden mt-4 pb-4">
+            <div class="flex flex-col space-y-2 bg-card-light dark:bg-card-dark rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl p-4">
+                <a href="#about" class="mobile-nav-link">About</a>
+                <a href="#skills" class="mobile-nav-link">Skills</a>
+                <a href="#projects" class="mobile-nav-link">Projects</a>
+                <a href="#experience" class="mobile-nav-link">Experience</a>
+                <a href="#contact" class="mobile-nav-link">Contact</a>
+            </div>
         </div>
     </nav>
 
+    <!-- Hero Section -->
     <section id="hero" class="min-h-screen flex items-center relative z-10 px-6 pt-20">
-        <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <div class="stagger-element">
-                <h1 class="text-5xl md:text-7xl font-heading font-extrabold text-slate-900 dark:text-white mb-6 leading-tight">
+                <!-- Mobile Profile Image (Floating at top) -->
+                <div class="lg:hidden flex justify-center mb-6 stagger-element">
+                    <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-full border-2 border-dashed border-slate-300 dark:border-slate-700 p-2.5 relative animate-float">
+                        <div class="w-full h-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden shadow-xl border-4 border-white dark:border-slate-900 flex items-center justify-center">
+                            <i class="fa-solid fa-user-astronaut text-5xl sm:text-6xl text-slate-400 dark:text-slate-600"></i>
+                        </div>
+                        <div class="absolute -top-1 -right-1 w-7 h-7 bg-white dark:bg-slate-800 rounded-full shadow flex items-center justify-center text-blue-500 text-xs border border-slate-100 dark:border-slate-700">
+                            <i class="fa-brands fa-react"></i>
+                        </div>
+                        <div class="absolute -bottom-1 -left-1 w-7 h-7 bg-white dark:bg-slate-800 rounded-full shadow flex items-center justify-center text-purple-600 text-xs border border-slate-100 dark:border-slate-700">
+                            <i class="fa-brands fa-php"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <h1 class="text-4xl sm:text-5xl md:text-7xl font-heading font-extrabold text-slate-900 dark:text-white mb-4 md:mb-6 leading-tight text-center lg:text-left">
                     Hi, I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand to-blue-500">Jessie James.</span>
                 </h1>
-                <h2 class="text-2xl md:text-3xl font-heading font-semibold text-slate-700 dark:text-slate-300 mb-6 h-10">
+                <h2 class="text-xl sm:text-2xl md:text-3xl font-heading font-semibold text-slate-700 dark:text-slate-300 mb-4 md:mb-6 h-10 text-center lg:text-left">
                     I specialize in <span id="typewriter" class="text-brand border-r-4 border-brand pr-1"></span>
                 </h2>
-                <p class="text-slate-600 dark:text-slate-400 text-lg mb-10 max-w-xl leading-relaxed">
+                <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg mb-8 md:mb-10 max-w-xl leading-relaxed text-center lg:text-left mx-auto lg:mx-0">
                     A versatile Information Technology student blending full stack development with multimedia skills. Experienced in building robust web applications, immersive games, and digital assets.
                 </p>
-                <div class="flex flex-wrap gap-4">
-                    <a href="#projects" class="px-8 py-4 bg-brand text-white rounded-lg font-medium hover:bg-brand-dark transition-all transform hover:-translate-y-1 hover:shadow-lg hover:shadow-brand/30 flex items-center gap-2">
-                        View Projects <i class="fa-solid fa-arrow-right"></i>
+                <div class="flex flex-wrap gap-3 md:gap-4 justify-center lg:justify-start">
+                    <a href="#projects" class="px-6 md:px-8 py-3 md:py-4 bg-brand text-white rounded-lg font-medium hover:bg-brand-dark transition-all active:scale-95 hover:shadow-lg hover:shadow-brand/30 flex items-center gap-2 text-sm md:text-base">
+                        View Projects <i class="fa-solid fa-arrow-right text-sm md:text-base"></i>
                     </a>
-                    <a href="#contact" class="px-8 py-4 bg-transparent border-2 border-slate-300 dark:border-slate-700 text-slate-800 dark:text-white rounded-lg font-medium hover:border-brand hover:text-brand dark:hover:border-brand transition-all transform hover:-translate-y-1">
+                    <a href="#contact" class="px-6 md:px-8 py-3 md:py-4 bg-transparent border-2 border-slate-300 dark:border-slate-700 text-slate-800 dark:text-white rounded-lg font-medium hover:border-brand hover:text-brand dark:hover:border-brand transition-all active:scale-95 text-sm md:text-base">
                         Contact Me
                     </a>
                 </div>
                 
-                <div class="mt-12 flex gap-6">
+                <div class="mt-8 md:mt-12 flex gap-5 md:gap-6 justify-center lg:justify-start">
                     <a href="https://github.com/jessiejames1234" target="_blank" class="social-icon"><i class="fa-brands fa-github"></i></a>
                     <a href="https://linkedin.com/in/jessie-james-parajes-81b77a2a0" target="_blank" class="social-icon"><i class="fa-brands fa-linkedin"></i></a>
                     <a href="mailto:jessiejamesparajes@gmail.com" class="social-icon"><i class="fa-solid fa-envelope"></i></a>
                 </div>
             </div>
             
+            <!-- Desktop Profile Image (Original large size) -->
             <div class="hidden lg:block relative stagger-element animate-float z-10">
                 <div class="relative w-full aspect-square rounded-full border-2 border-dashed border-slate-300 dark:border-slate-700 p-4">
                     <div class="w-full h-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden relative shadow-2xl border-4 border-white dark:border-slate-900">
@@ -130,33 +172,31 @@
         </div>
     </section>
 
-    <section id="about" class="py-24 relative z-10 px-6 bg-slate-50 dark:bg-slate-900/50">
-        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16">
+    <!-- About Section -->
+    <section id="about" class="py-16 md:py-24 relative z-10 px-6 bg-slate-50 dark:bg-slate-900/50">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-16">
             <div class="lg:col-span-7 section-reveal">
                 <h2 class="section-title">About <span class="text-brand">Me</span></h2>
-                <div class="prose dark:prose-invert max-w-none text-slate-600 dark:text-slate-400 text-lg space-y-6">
+                <div class="prose dark:prose-invert max-w-none text-slate-600 dark:text-slate-400 text-base md:text-lg space-y-5 md:space-y-6">
                     <p>
-                        I bring a well-rounded technical approach to project teams. My expertise lies at the intersection of full-stack web development and multimedia creation, allowing me to build systems that are not only functionally robust but visually compelling.
-                    </p>
-                    <p>
-                        Whether setting up a lightweight database, developing point-of-sale logic via pure JavaScript and a PHP API backend, or creating detailed 2D digital assets in Adobe tools for a Unity environment, I focus on computational thinking and scalable problem-solving.
+                        Versatile Information Technology student blending full-stack web and mobile development with multimedia design. Experienced in building responsive platforms using React, PHP and Flutter. Complements core programming skills with hands-on experience in 2D game development using Unity and C#, as well as UI/UX and digital asset creation using Figma and Adobe tools. Brings a well-rounded problem-solving approach to technical projects.
                     </p>
                 </div>
             </div>
             
             <div class="lg:col-span-5 section-reveal">
                 <h2 class="section-title">Education</h2>
-                <div class="card-base p-8 relative overflow-hidden group">
+                <div class="card-base p-6 md:p-8 relative overflow-hidden group">
                     <div class="absolute top-0 left-0 w-1 h-full bg-brand transform origin-top scale-y-0 group-hover:scale-y-100 transition-transform duration-500"></div>
                     <div class="flex items-start gap-4">
-                        <div class="p-3 bg-brand/10 rounded-lg text-brand mt-1">
+                        <div class="p-3 bg-brand/10 rounded-lg text-brand mt-1 shrink-0">
                             <i class="fa-solid fa-graduation-cap text-xl"></i>
                         </div>
                         <div>
                             <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Bachelor of Science in Information Technology</h3>
                             <h4 class="text-brand font-medium mb-2">PHINMA Cagayan De Oro College</h4>
                             <p class="text-slate-500 dark:text-slate-400 text-sm mb-4"><i class="fa-regular fa-calendar mr-2"></i>August 2023 - Present (Expected: June 2027)</p>
-                            <div class="flex gap-2">
+                            <div class="flex flex-wrap gap-2">
                                 <span class="badge">Dean's Lister</span>
                                 <span class="badge">Student Scholar</span>
                             </div>
@@ -167,55 +207,59 @@
         </div>
     </section>
 
-    <section id="skills" class="py-24 relative z-10 px-6">
+    <!-- Skills Section -->
+    <section id="skills" class="py-16 md:py-24 relative z-10 px-6">
         <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-16 section-reveal">
+            <div class="text-center mb-12 md:mb-16 section-reveal">
                 <h2 class="section-title text-center">Technical <span class="text-brand">Arsenal</span></h2>
-                <p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">A comprehensive overview of my tools, languages, and core competencies.</p>
+                <p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto px-4">A comprehensive overview of my tools, languages, and core competencies.</p>
             </div>
             
-            <div id="skills-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div id="skills-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
                 </div>
         </div>
     </section>
 
-    <section id="projects" class="py-24 relative z-10 px-6 bg-slate-50 dark:bg-slate-900/50">
+    <!-- Projects Section -->
+    <section id="projects" class="py-16 md:py-24 relative z-10 px-6 bg-slate-50 dark:bg-slate-900/50">
         <div class="max-w-7xl mx-auto">
-            <div class="mb-16 section-reveal flex justify-between items-end border-b border-slate-200 dark:border-slate-800 pb-6">
+            <div class="mb-12 md:mb-16 section-reveal flex justify-between items-end border-b border-slate-200 dark:border-slate-800 pb-6">
                 <div>
                     <h2 class="section-title mb-2">Featured <span class="text-brand">Projects</span></h2>
                     <p class="text-slate-600 dark:text-slate-400">Showcasing academic capstones and personal developments.</p>
                 </div>
             </div>
             
-            <div id="projects-container" class="space-y-20">
+            <div id="projects-container" class="space-y-16 md:space-y-20">
                 </div>
         </div>
     </section>
 
-    <section class="py-24 relative z-10 px-6">
-        <div class="max-w-5xl mx-auto card-base bg-gradient-to-br from-brand-dark to-brand p-12 text-center relative overflow-hidden group">
+    <!-- CTA Section -->
+    <section class="py-16 md:py-24 relative z-10 px-6">
+        <div class="max-w-5xl mx-auto card-base bg-gradient-to-br from-brand-dark to-brand p-8 md:p-12 text-center relative overflow-hidden group">
             <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjIiIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4xIi8+PC9zdmc+')] opacity-20"></div>
             <div class="relative z-10 section-reveal">
-                <h2 class="text-3xl md:text-5xl font-heading font-bold text-white mb-6">Ready to collaborate?</h2>
-                <p class="text-emerald-100 mb-10 text-lg max-w-2xl mx-auto">Download my official resume to view my complete academic history, certifications, and project experiences in a printable format.</p>
-                <button class="px-8 py-4 bg-white text-brand-dark rounded-xl font-bold shadow-xl hover:bg-slate-50 transition-all transform hover:-translate-y-1 inline-flex items-center gap-3">
-                    <i class="fa-solid fa-file-pdf text-xl"></i> Download Curriculum Vitae
-                </button>
+                <h2 class="text-2xl sm:text-3xl md:text-5xl font-heading font-bold text-white mb-4 md:mb-6">Ready to collaborate?</h2>
+                <p class="text-emerald-100 mb-8 md:mb-10 text-base md:text-lg max-w-2xl mx-auto px-2">Download my official resume to view my complete academic history, certifications, and project experiences in a printable format.</p>
+                <a href="image/resume/Resume.pdf" download class="px-6 md:px-8 py-3 md:py-4 bg-white text-brand-dark rounded-xl font-bold shadow-xl hover:bg-slate-50 transition-all active:scale-95 inline-flex items-center gap-3 text-sm md:text-base">
+                    <i class="fa-solid fa-file-pdf text-xl"></i> Download My Resume
+                </a>
             </div>
         </div>
     </section>
 
-    <section id="contact" class="py-24 relative z-10 px-6 bg-slate-50 dark:bg-slate-900/50">
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 md:py-24 relative z-10 px-6 bg-slate-50 dark:bg-slate-900/50">
         <div class="max-w-7xl mx-auto">
-            <div class="grid grid-cols-1 lg:grid-cols-5 gap-16">
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-10 md:gap-16">
                 <div class="lg:col-span-2 section-reveal">
                     <h2 class="section-title">Get In <span class="text-brand">Touch</span></h2>
-                    <p class="text-slate-600 dark:text-slate-400 mb-8 text-lg">Whether you have a question or just want to say hi, I'll try my best to get back to you!</p>
+                    <p class="text-slate-600 dark:text-slate-400 mb-8 text-base md:text-lg">Whether you have a question or just want to say hi, I'll try my best to get back to you!</p>
                     
-                    <div class="space-y-6">
+                    <div class="space-y-5 md:space-y-6">
                         <div class="flex items-center gap-4 group">
-                            <div class="w-12 h-12 rounded-full bg-brand/10 flex items-center justify-center text-brand group-hover:bg-brand group-hover:text-white transition-colors duration-300">
+                            <div class="w-12 h-12 rounded-full bg-brand/10 flex items-center justify-center text-brand group-hover:bg-brand group-hover:text-white transition-colors duration-300 shrink-0">
                                 <i class="fa-solid fa-phone"></i>
                             </div>
                             <div>
@@ -224,16 +268,16 @@
                             </div>
                         </div>
                         <div class="flex items-center gap-4 group">
-                            <div class="w-12 h-12 rounded-full bg-brand/10 flex items-center justify-center text-brand group-hover:bg-brand group-hover:text-white transition-colors duration-300">
+                            <div class="w-12 h-12 rounded-full bg-brand/10 flex items-center justify-center text-brand group-hover:bg-brand group-hover:text-white transition-colors duration-300 shrink-0">
                                 <i class="fa-solid fa-envelope"></i>
                             </div>
                             <div>
                                 <p class="text-sm text-slate-500 dark:text-slate-400 font-medium">Email</p>
-                                <p class="text-slate-900 dark:text-white font-semibold">jessiejamesparajes@gmail.com</p>
+                                <p class="text-slate-900 dark:text-white font-semibold break-all">jessiejamesparajes@gmail.com</p>
                             </div>
                         </div>
                         <div class="flex items-center gap-4 group">
-                            <div class="w-12 h-12 rounded-full bg-brand/10 flex items-center justify-center text-brand group-hover:bg-brand group-hover:text-white transition-colors duration-300">
+                            <div class="w-12 h-12 rounded-full bg-brand/10 flex items-center justify-center text-brand group-hover:bg-brand group-hover:text-white transition-colors duration-300 shrink-0">
                                 <i class="fa-brands fa-linkedin"></i>
                             </div>
                             <div>
@@ -245,40 +289,79 @@
                 </div>
                 
                 <div class="lg:col-span-3 section-reveal">
-                    <form class="card-base p-8 space-y-6">
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <div>
-                                <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Your Name</label>
-                                <input type="text" class="form-input" placeholder="John Doe">
+                    <div class="card-base overflow-hidden relative">
+                        <!-- Decorative Background -->
+                        <div class="absolute inset-0 pointer-events-none">
+                            <div class="absolute -top-20 -right-20 w-40 h-40 bg-brand/5 rounded-full blur-2xl"></div>
+                            <div class="absolute -bottom-20 -left-20 w-40 h-40 bg-blue-500/5 rounded-full blur-2xl"></div>
+                            <div class="absolute top-1/3 left-0 w-32 h-32 bg-purple-500/5 rounded-full blur-3xl"></div>
+                            <div class="absolute bottom-1/4 right-0 w-24 h-24 bg-brand/10 rounded-full blur-xl"></div>
+                            <div class="absolute top-10 right-1/4 w-1 h-16 bg-brand/10 rounded-full"></div>
+                            <div class="absolute bottom-10 left-1/3 w-12 h-1 bg-brand/10 rounded-full"></div>
+                        </div>
+                        
+                        <!-- Header -->
+                        <div class="relative px-6 md:px-8 pt-6 md:pt-8 pb-5 border-b border-slate-100 dark:border-slate-800 bg-gradient-to-r from-brand/[0.03] to-transparent dark:from-brand/[0.05]">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand to-brand-dark flex items-center justify-center text-white shadow-lg shadow-brand/20">
+                                    <i class="fa-regular fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-heading font-bold text-slate-900 dark:text-white">Send a Message</h3>
+                                    <p class="text-sm text-slate-500 dark:text-slate-400">I'll get back to you as soon as possible</p>
+                                </div>
                             </div>
-                            <div>
-                                <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Your Email</label>
-                                <input type="email" class="form-input" placeholder="john@example.com">
+                        </div>
+                        
+                        <!-- Form Body -->
+                        <div class="relative p-6 md:p-8 space-y-5">
+                            <form id="contact-form" class="space-y-5">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                    <div class="form-group">
+                                        <label class="form-label" for="from_name">Your Name</label>
+                                        <input type="text" id="from_name" name="from_name" class="form-input" placeholder="Enter your name" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="from_email">Your Email</label>
+                                        <input type="email" id="from_email" name="from_email" class="form-input" placeholder="Enter your email" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="subject">Subject</label>
+                                    <input type="text" id="subject" name="subject" class="form-input" placeholder="What's this about?" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="message">Message</label>
+                                    <textarea id="message" name="message" class="form-textarea" placeholder="Write your message here..." required></textarea>
+                                </div>
+                                <button type="submit" id="submit-btn" class="w-full py-3.5 bg-gradient-to-r from-brand to-brand-dark text-white rounded-xl font-bold transition-all duration-300 active:scale-[0.98] hover:shadow-xl hover:shadow-brand/30 text-sm md:text-base flex items-center justify-center gap-3 group mt-2">
+                                    <span id="btn-text">Send Message</span>
+                                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-white/20 group-hover:bg-white/30 group-hover:scale-110 transition-all duration-300">
+                                        <i class="fa-regular fa-paper-plane text-xs"></i>
+                                    </span>
+                                </button>
+                            </form>
+                            <!-- Success Message -->
+                            <div id="form-success" class="hidden flex flex-col items-center justify-center py-10 text-center">
+                                <div class="w-16 h-16 rounded-full bg-brand/10 flex items-center justify-center text-brand text-3xl mb-4">
+                                    <i class="fa-regular fa-circle-check"></i>
+                                </div>
+                                <h4 class="text-xl font-heading font-bold text-slate-900 dark:text-white mb-2">Message Sent!</h4>
+                                <p class="text-slate-500 dark:text-slate-400">Thank you! I'll get back to you as soon as possible.</p>
                             </div>
                         </div>
-                        <div>
-                            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Subject</label>
-                            <input type="text" class="form-input" placeholder="Project Collaboration">
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Message</label>
-                            <textarea rows="5" class="form-input resize-none" placeholder="Hello, I would like to discuss..."></textarea>
-                        </div>
-                        <button type="button" class="w-full py-4 bg-brand hover:bg-brand-dark text-white rounded-xl font-bold transition-all transform hover:-translate-y-1 shadow-lg shadow-brand/20 flex justify-center items-center gap-2">
-                            Send Message <i class="fa-regular fa-paper-plane"></i>
-                        </button>
-                    </form>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <footer class="border-t border-slate-200 dark:border-slate-800 py-10 text-center relative z-10 bg-surface-light dark:bg-surface-dark transition-colors duration-500">
-        <p class="text-slate-500 dark:text-slate-400 text-sm">
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 py-8 md:py-10 text-center relative z-10 bg-surface-light dark:bg-surface-dark transition-colors duration-500">
+        <p class="text-slate-500 dark:text-slate-400 text-sm px-4">
             © 2026 Jessie James C. Parajes. Built with React, PHP, & Tailwind.
         </p>
     </footer>
-g
     <script src="js/data.js"></script>
     <script src="js/main.js"></script>
 </body>

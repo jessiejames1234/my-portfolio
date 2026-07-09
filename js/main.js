@@ -1,9 +1,14 @@
 // Add this right at the start of your main.js file
 let vantaEffect = null;
+let vantaEnabled = true;
 
 function initVanta() {
+    if (!vantaEnabled) return;
+    if (vantaEffect) {
+        vantaEffect.destroy();
+        vantaEffect = null;
+    }
     const isDark = document.documentElement.classList.contains('dark');
-    if (vantaEffect) vantaEffect.destroy();
     vantaEffect = VANTA.NET({
         el: "body",
         mouseControls: true,
@@ -71,6 +76,39 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (themeToggleBtn) themeToggleBtn.addEventListener('click', toggleTheme);
     if (themeToggleMobile) themeToggleMobile.addEventListener('click', toggleTheme);
+
+    // --- Vanta Toggle (Desktop + Mobile) ---
+    function toggleVanta(vantaIconElement) {
+        vantaEnabled = !vantaEnabled;
+        if (vantaEnabled) {
+            if (vantaIconElement) {
+                vantaIconElement.classList.remove('text-slate-400');
+                vantaIconElement.classList.add('text-brand');
+            }
+            initVanta();
+        } else {
+            if (vantaEffect) {
+                vantaEffect.destroy();
+                vantaEffect = null;
+            }
+            document.querySelectorAll('#vanta-icon, #vanta-icon-mobile').forEach(el => {
+                el.classList.remove('text-brand');
+                el.classList.add('text-slate-400');
+            });
+        }
+    }
+
+    const vantaToggle = document.getElementById('vanta-toggle');
+    const vantaIcon = document.getElementById('vanta-icon');
+    const vantaToggleMobile = document.getElementById('vanta-toggle-mobile');
+    const vantaIconMobile = document.getElementById('vanta-icon-mobile');
+
+    if (vantaToggle && vantaIcon) {
+        vantaToggle.addEventListener('click', () => toggleVanta(vantaIcon));
+    }
+    if (vantaToggleMobile && vantaIconMobile) {
+        vantaToggleMobile.addEventListener('click', () => toggleVanta(vantaIconMobile));
+    }
 
     // --- Mobile Menu Toggle ---
     const menuToggle = document.getElementById('menu-toggle');

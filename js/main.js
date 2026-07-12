@@ -1,6 +1,6 @@
 // Add this right at the start of your main.js file
 let vantaEffect = null;
-let vantaEnabled = true;
+let vantaEnabled = false;
 
 function initVanta() {
     if (!vantaEnabled) return;
@@ -16,10 +16,13 @@ function initVanta() {
         gyroControls: false,
         minHeight: 200.00,
         minWidth: 200.00,
-        scale: 1.00,
-        scaleMobile: 1.00,
+        scale: 0.50,
+        scaleMobile: 0.30,
         color: 0x059669,
-        backgroundColor: isDark ? 0x0f172a : 0xf8fafc
+        backgroundColor: isDark ? 0x0f172a : 0xf8fafc,
+        points: 8.00,
+        maxDistance: 15.00,
+        spacing: 12.00
     });
 }
 
@@ -191,9 +194,13 @@ document.addEventListener('DOMContentLoaded', () => {
             <button class="carousel-dot w-2 h-2 rounded-full transition-all duration-300 ${i === 0 ? 'bg-brand w-6' : 'bg-slate-400 dark:bg-slate-600 hover:bg-slate-500'}" data-carousel="${carouselId}" data-index="${i}"></button>
         `).join('');
 
+        // Use portrait aspect ratio for mobile app screenshots (Bakeshop project)
+        const isMobileApp = project.title.includes("Bakeshop");
+        const aspectClass = isMobileApp ? 'aspect-[3/5] max-w-xs mx-auto' : 'aspect-video';
+        
         const imageCol = `
             <div class="relative group rounded-2xl overflow-hidden shadow-2xl bg-slate-900 ${!isEven ? 'lg:order-2' : ''}">
-                <div id="${carouselId}" class="w-full aspect-video relative flex items-center justify-center bg-slate-200 dark:bg-slate-800">
+                <div id="${carouselId}" class="w-full ${aspectClass} relative flex items-center justify-center bg-slate-200 dark:bg-slate-800">
                     ${imagesHtml}
                 </div>
                 <!-- Navigation Arrows -->

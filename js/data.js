@@ -9,7 +9,7 @@ const skillsData = [
     {
         category: "Game & Multimedia",
         icon: "fa-gamepad",
-        items: ["Unity 6.2 & C#", "Video & Picture Editing", "Adobe Premiere/After Effects", "Photoshop, Blender, Piskel"]
+        items: ["Unity 6.2 & C#", "Video & Picture Editing", "Adobe Premiere/After Effects", "Photoshop, Piskel"]
     },
     {
         category: "System & Tools",

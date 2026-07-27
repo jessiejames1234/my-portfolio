@@ -1,34 +1,3 @@
-// Add this right at the start of your main.js file
-let vantaEffect = null;
-let vantaEnabled = false;
-
-function initVanta() {
-    if (!vantaEnabled) return;
-    if (vantaEffect) {
-        vantaEffect.destroy();
-        vantaEffect = null;
-    }
-    const isDark = document.documentElement.classList.contains('dark');
-    vantaEffect = VANTA.NET({
-        el: "body",
-        mouseControls: true,
-        touchControls: true,
-        gyroControls: false,
-        minHeight: 200.00,
-        minWidth: 200.00,
-        scale: 0.50,
-        scaleMobile: 0.30,
-        color: 0x059669,
-        backgroundColor: isDark ? 0x0f172a : 0xf8fafc,
-        points: 8.00,
-        maxDistance: 15.00,
-        spacing: 12.00
-    });
-}
-
-
-
-
 document.addEventListener('DOMContentLoaded', () => {
     
     // --- 1. Theme Toggle Logic (Dark/Light Mode) ---
@@ -74,44 +43,10 @@ document.addEventListener('DOMContentLoaded', () => {
             localStorage.theme = 'light';
         }
         updateIcon();
-        initVanta(); // Reinitialize Vanta with correct background color
     }
 
     if (themeToggleBtn) themeToggleBtn.addEventListener('click', toggleTheme);
     if (themeToggleMobile) themeToggleMobile.addEventListener('click', toggleTheme);
-
-    // --- Vanta Toggle (Desktop + Mobile) ---
-    function toggleVanta(vantaIconElement) {
-        vantaEnabled = !vantaEnabled;
-        if (vantaEnabled) {
-            if (vantaIconElement) {
-                vantaIconElement.classList.remove('text-slate-400');
-                vantaIconElement.classList.add('text-brand');
-            }
-            initVanta();
-        } else {
-            if (vantaEffect) {
-                vantaEffect.destroy();
-                vantaEffect = null;
-            }
-            document.querySelectorAll('#vanta-icon, #vanta-icon-mobile').forEach(el => {
-                el.classList.remove('text-brand');
-                el.classList.add('text-slate-400');
-            });
-        }
-    }
-
-    const vantaToggle = document.getElementById('vanta-toggle');
-    const vantaIcon = document.getElementById('vanta-icon');
-    const vantaToggleMobile = document.getElementById('vanta-toggle-mobile');
-    const vantaIconMobile = document.getElementById('vanta-icon-mobile');
-
-    if (vantaToggle && vantaIcon) {
-        vantaToggle.addEventListener('click', () => toggleVanta(vantaIcon));
-    }
-    if (vantaToggleMobile && vantaIconMobile) {
-        vantaToggleMobile.addEventListener('click', () => toggleVanta(vantaIconMobile));
-    }
 
     // --- Mobile Menu Toggle ---
     const menuToggle = document.getElementById('menu-toggle');
@@ -143,29 +78,93 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- 2. Render Skills Dynamically ---
     const skillsContainer = document.getElementById('skills-container');
-    skillsData.forEach((skill, index) => {
-        const delay = index * 100; // Staggered animation delay
-        const skillCard = document.createElement('div');
-        skillCard.className = `card-base p-8 hover:border-brand dark:hover:border-brand transform hover:-translate-y-2 group section-reveal`;
-        skillCard.style.transitionDelay = `${delay}ms`;
-        
-        let itemsHtml = skill.items.map(item => `
-            <li class="flex items-center gap-3 text-slate-600 dark:text-slate-400">
-                <i class="fa-solid fa-check text-brand text-sm"></i>
-                <span class="text-sm font-medium">${item}</span>
-            </li>
-        `).join('');
-        
-        skillCard.innerHTML = `
-            <div class="w-14 h-14 bg-brand/10 rounded-xl flex items-center justify-center text-brand text-2xl mb-6 group-hover:scale-110 transition-transform duration-300">
-                <i class="fa-solid ${skill.icon}"></i>
-            </div>
-            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-6">${skill.category}</h3>
-            <ul class="space-y-4">
-                ${itemsHtml}
-            </ul>
+    const offsetToCss = (steps) => {
+        if (steps === 0) return '0px';
+        const distance = Math.abs(steps);
+        const sign = steps < 0 ? '-' : '';
+        return `calc(${sign}${distance * 100}% ${steps < 0 ? '-' : '+'} ${distance * 0.75}rem)`;
+    };
+
+    const directionVectors = {
+        U: [0, -1], D: [0, 1], L: [-1, 0], R: [1, 0]
+    };
+    const desktopPuzzles = [
+        ['DLD', 'UUU', 'UUL', 'UUR', 'UDL', 'ULU'],
+        ['UDD', 'ULD', 'UDR', 'ULL', 'URU', 'DUL'],
+        ['URD', 'DUU', 'URR'],
+        ['DUR', 'DDD', 'DDL', 'DLU', 'DDR', 'DLL'],
+        ['DRU', 'DRD', 'DRR']
+    ];
+    const mobilePuzzles = [
+        ['DLD', 'UUU', 'UUR', 'UUL', 'UDD', 'ULU'],
+        ['UDL', 'ULD', 'UDR', 'ULL', 'URU', 'URD'],
+        ['URR', 'DUU', 'DUR'],
+        ['DUL', 'DDD', 'DDR', 'DDL', 'DLU', 'DLL'],
+        ['DRU', 'DRD', 'DRR']
+    ];
+    const desktopSchedules = [
+        [[1,2,3],[1,2,3],[1,2,3],[1,2,3],[1,2,4],[2,3,5]],
+        [[1,2,3],[1,3,4],[1,2,3],[1,2,3],[1,2,4],[1,2,3]],
+        [[1,2,3],[1,2,4],[1,2,3]],
+        [[1,2,3],[1,2,3],[1,2,3],[1,2,4],[1,2,3],[1,2,3]],
+        [[1,2,3],[2,3,4],[1,2,3]]
+    ];
+    const mobileSchedules = [
+        [[1,2,3],[1,2,3],[1,2,4],[1,2,4],[1,2,3],[2,3,4]],
+        [[1,2,3],[1,3,4],[1,2,3],[1,2,4],[1,2,3],[1,2,3]],
+        [[1,2,3],[1,2,3],[1,2,3]],
+        [[1,2,3],[1,2,4],[1,2,3],[1,2,3],[1,2,3],[1,2,3]],
+        [[1,2,3],[1,2,3],[1,3,4]]
+    ];
+
+    const getFramesFromMoves = (moves) => {
+        const vectors = [...moves].map(move => directionVectors[move]);
+        const start = vectors.reduce((position, [x, y]) => [position[0] - x, position[1] - y], [0, 0]);
+        const offsets = [start];
+        vectors.forEach(([x, y]) => {
+            const previous = offsets[offsets.length - 1];
+            offsets.push([previous[0] + x, previous[1] + y]);
+        });
+        return offsets.map(([x, y]) => [offsetToCss(x), offsetToCss(y)]);
+    };
+
+    const getScheduledTimeline = (frames, moveTicks) => {
+        return Array.from({ length: 6 }, (_, tick) => {
+            const completedMoves = moveTicks.filter(moveTick => moveTick <= tick).length;
+            return frames[completedMoves];
+        });
+    };
+
+    skillsData.forEach((group, groupIndex) => {
+        const category = document.createElement('section');
+        category.className = 'skill-category section-reveal';
+
+        const toolsHtml = group.tools.map((tool, toolIndex) => {
+            const desktopFrames = getFramesFromMoves(desktopPuzzles[groupIndex][toolIndex]);
+            const mobileFrames = getFramesFromMoves(mobilePuzzles[groupIndex][toolIndex]);
+            const desktopTimeline = getScheduledTimeline(desktopFrames, desktopSchedules[groupIndex][toolIndex]);
+            const mobileTimeline = getScheduledTimeline(mobileFrames, mobileSchedules[groupIndex][toolIndex]);
+            const iconHtml = tool.icon
+                ? `<i class="${tool.icon} ${tool.tone ? `tool-tone-${tool.tone}` : ''}" aria-hidden="true"></i>`
+                : `<span class="tool-letter tool-tone-${tool.tone}">${tool.fallback}</span>`;
+            const desktopStyle = desktopTimeline.map((frame, frameIndex) => `--d${frameIndex}x:${frame[0]};--d${frameIndex}y:${frame[1]}`).join(';');
+            const mobileStyle = mobileTimeline.map((frame, frameIndex) => `--m${frameIndex}x:${frame[0]};--m${frameIndex}y:${frame[1]}`).join(';');
+            const animationDelay = '--puzzle-delay:250ms';
+
+            return `<article class="skill-tile" style="${desktopStyle};${mobileStyle};${animationDelay}" tabindex="0" aria-label="${tool.name} skill">
+                <span class="skill-tile-icon">${iconHtml}</span>
+                <span class="skill-tile-name">${tool.name}</span>
+            </article>`;
+        }).join('');
+
+        category.innerHTML = `
+            <header class="skill-category-header">
+                <span class="skill-category-symbol"><i class="fa-solid ${group.icon}" aria-hidden="true"></i></span>
+                <div><span>Category ${String(groupIndex + 1).padStart(2, '0')}</span><h3>${group.category}</h3></div>
+            </header>
+            <div class="skill-tool-grid">${toolsHtml}</div>
         `;
-        skillsContainer.appendChild(skillCard);
+        skillsContainer.appendChild(category);
     });
 
     // --- 3. Render Projects Dynamically (Alternating Layout) ---
@@ -330,6 +329,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- 4. Navbar Scroll Effect ---
     const navbar = document.getElementById('navbar');
+    const scrollProgressBar = document.getElementById('scroll-progress-bar');
+    let scrollFrameRequested = false;
+
+    function updateScrollProgress() {
+        const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = scrollableHeight > 0
+            ? Math.min(1, Math.max(0, window.scrollY / scrollableHeight))
+            : 0;
+
+        if (scrollProgressBar) {
+            scrollProgressBar.style.transform = `scaleX(${progress})`;
+        }
+        scrollFrameRequested = false;
+    }
+
     window.addEventListener('scroll', () => {
         if (window.scrollY > 20) {
             navbar.classList.add('bg-white/80', 'dark:bg-surface-dark/80', 'backdrop-blur-lg', 'shadow-sm', 'border-slate-200', 'dark:border-slate-800');
@@ -340,7 +354,14 @@ document.addEventListener('DOMContentLoaded', () => {
             navbar.classList.add('py-5', 'border-transparent');
             navbar.classList.remove('py-3');
         }
+
+        if (!scrollFrameRequested) {
+            scrollFrameRequested = true;
+            requestAnimationFrame(updateScrollProgress);
+        }
     });
+    window.addEventListener('resize', updateScrollProgress, { passive: true });
+    updateScrollProgress();
 
     // --- 5. Typewriter Effect ---
     const words = ["Web Development.", "Game Development.", "System Architecture.", "UI/UX Design."];
@@ -431,8 +452,33 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Initialize Vanta after page load
-    initVanta();
+    // --- Profile 3D Mouse Tilt (keeps the existing floating animation) ---
+    const supportsProfileTilt = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (supportsProfileTilt) {
+        document.querySelectorAll('[data-profile-tilt]').forEach(profile => {
+            const frame = profile.querySelector('[data-profile-tilt-target]');
+            if (!frame) return;
+
+            const updateTilt = (event) => {
+                const rect = profile.getBoundingClientRect();
+                const mouseX = (event.clientX - rect.left) / rect.width - 0.5;
+                const mouseY = (event.clientY - rect.top) / rect.height - 0.5;
+
+                frame.style.transform = `perspective(900px) rotateX(${-mouseY * 10}deg) rotateY(${mouseX * 12}deg) scale3d(1.02, 1.02, 1.02)`;
+            };
+
+            const resetTilt = () => {
+                frame.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+            };
+
+            profile.addEventListener('pointerdown', updateTilt, { passive: true });
+            profile.addEventListener('pointermove', updateTilt, { passive: true });
+            profile.addEventListener('pointerleave', resetTilt);
+            profile.addEventListener('pointerup', resetTilt);
+            profile.addEventListener('pointercancel', resetTilt);
+        });
+    }
 
     // --- 6. Scroll Reveal Observer ---
     const observerOptions = {

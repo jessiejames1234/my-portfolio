@@ -2,24 +2,58 @@
 
 const skillsData = [
     {
-        category: "Development",
-        icon: "fa-code",
-        items: ["Front & Back End", "PHP API Backend", "Pure React + DOM", "Mobile App (Flutter/React Native)", "Dart & Flutter"]
+        category: "Programming Languages",
+        icon: "fa-terminal",
+        tools: [
+            { name: "Python", icon: "devicon-python-plain", tone: "python" },
+            { name: "Java", icon: "devicon-java-plain colored" },
+            { name: "C#", icon: "devicon-csharp-plain colored" },
+            { name: "PHP", icon: "devicon-php-plain colored" },
+            { name: "JavaScript", icon: "devicon-javascript-plain colored" },
+            { name: "Dart", icon: "devicon-dart-plain colored" }
+        ]
     },
     {
-        category: "Game & Multimedia",
-        icon: "fa-gamepad",
-        items: ["Unity 6.2 & C#", "Video & Picture Editing", "Adobe Premiere/After Effects", "Photoshop, Piskel"]
+        category: "Frontend & Frameworks",
+        icon: "fa-layer-group",
+        tools: [
+            { name: "HTML", icon: "devicon-html5-plain colored" },
+            { name: "CSS", icon: "devicon-css3-plain colored" },
+            { name: "Bootstrap", icon: "devicon-bootstrap-plain colored" },
+            { name: "Tailwind CSS", icon: "devicon-tailwindcss-original colored" },
+            { name: "React / ReactJS", icon: "devicon-react-original colored" },
+            { name: "React Native", icon: "devicon-react-original colored" }
+        ]
     },
     {
-        category: "System & Tools",
-        icon: "fa-server",
-        items: ["MySQL / XAMPP / Wamp", "Basic Networking (Bind/Netplan)", "Git Version Control", "Visual Studio / Figma"]
+        category: "Mobile & Data",
+        icon: "fa-mobile-screen-button",
+        tools: [
+            { name: "Flutter", icon: "devicon-flutter-plain colored" },
+            { name: "Hive", fallback: "H", tone: "hive" },
+            { name: "MySQL", icon: "devicon-mysql-original colored" }
+        ]
     },
     {
-        category: "Core Competencies",
-        icon: "fa-brain",
-        items: ["Problem Solving", "Computational Thinking", "UI / UX Design", "Teamwork & Trainability"]
+        category: "Development Tools",
+        icon: "fa-screwdriver-wrench",
+        tools: [
+            { name: "XAMPP", icon: "devicon-xampp-plain colored" },
+            { name: "Wamp", fallback: "W", tone: "wamp" },
+            { name: "Unity Hub", icon: "devicon-unity-plain", tone: "unity" },
+            { name: "Git", icon: "devicon-git-plain colored" },
+            { name: "Figma", icon: "devicon-figma-plain colored" },
+            { name: "Visual Studio", icon: "devicon-visualstudio-plain colored" }
+        ]
+    },
+    {
+        category: "Creative Tools",
+        icon: "fa-photo-film",
+        tools: [
+            { name: "Adobe Premiere Pro", icon: "devicon-premierepro-plain colored" },
+            { name: "Photoshop", icon: "devicon-photoshop-plain colored" },
+            { name: "After Effects", icon: "devicon-aftereffects-plain colored" }
+        ]
     }
 ];
 
